@@ -37,7 +37,7 @@ authRouter.post('/user/register' , async (req,res)=>{
      {expiresIn: '1hr'}   
 )
 
-  res.cookie("JWT_token" , token)
+  res.cookie("jwt_token" , token)
 
   res.status(201).json({
     message : 'user id created successfully',
@@ -45,8 +45,16 @@ authRouter.post('/user/register' , async (req,res)=>{
     token  })
 })
 
+authRouter.post('/protected' , async(req,res)=>{
+      const data = req.cookies
+      res.send(data)
+
+})
+
+
 authRouter.post('/user/login' , async(req,res)=>{
-   const requestedCookie = req.cookie
+   const requestedCookie = req.cookies.jwt_token;
+  
    const {email,userName , password} = req.body 
 
  const authorisedCookie = await jwt.verify(requestedCookie , process.env.JWT_SECRET)
@@ -54,25 +62,38 @@ authRouter.post('/user/login' , async(req,res)=>{
     return res.send('Cookie is not issued by our side')
   }
 
-  const isUserExist = await userModel.findOne({
+  let isUserExist = await userModel.findOne({
     $or : [
-      {
-        email ,
-        userName
-      }
+      {email},
+      {userName}
     ]
   })
 
-  if(!isUserExist) res.status(404).json({
+  if(!isUserExist){
+    res.status(404).json({
     message: 'User does not exist'
   })
 
-  const isPasswordCorrect  = bcrypt.compare(password  , isUserExist.password) 
-  if(!isPasswordCorrect) res.status(404).json({
+  }
+  let isPasswordCorrect  = bcrypt.compare(password  , isUserExist.password) 
+  if(!isPasswordCorrect){
+    res.status(404).json({
     message : 'Your password is wronged'
   })
+  }
 
-  res.send('login successsfull')
+  const token = jwt.sign({
+    id:isUserExist._id 
+  } , process.env.JWT_SECRET, {expiresIn : '1d'}
+)
+  res.status(200).json({
+    message : 'log - in successfull' ,
+    user : {
+      userName ,
+      email 
+    },
+    token
+  })
 }) 
 
 module.exports = authRouter

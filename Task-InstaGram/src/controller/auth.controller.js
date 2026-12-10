@@ -46,14 +46,7 @@ const bcrypt = require('bcrypt')
 
 
 async function logInController (req,res){
-   const requestedCookie = req.cookies.jwt_token;
-  
    const {email,userName , password} = req.body 
-
- const authorisedCookie = await jwt.verify(requestedCookie , process.env.JWT_SECRET)
-   if(!authorisedCookie){
-    return res.send('Cookie is not issued by our side')
-  }
 
   let isUserExist = await userModel.findOne({
     $or : [
@@ -79,6 +72,7 @@ async function logInController (req,res){
     id:isUserExist._id 
   } , process.env.JWT_SECRET, {expiresIn : '1d'}
 )
+  res.cookie('JWT_token' , token)
   res.status(200).json({
     message : 'log - in successfull' ,
     user : {

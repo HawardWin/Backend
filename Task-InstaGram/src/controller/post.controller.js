@@ -3,20 +3,20 @@ const {ImageKit , toFile } = require('@imagekit/nodejs')
 const jwt = require('jsonwebtoken')
 const { post } = require('../routes/Post.routes')
 
-const imageKit = new ImageKit({
+ const imageKit = new ImageKit({
     privatekey : process.env.IMAGEKIT_PRIVATE_KEY
-})
+  })
 
 async function creatingPostController (req,res) {
 
         const {caption }= req.body
-    // console.log( caption ,  req.file)
-   
+    console.log( caption ,  req.file)
   const response = await imageKit.files.upload({
-        file : await toFile(Buffer.from(req.file.buffer) , 'file')  ,
-        fileName : req.file.fieldname ,
-        folder : 'InstaGram'
-    })
+    file : await toFile(Buffer.from(req.file.buffer) , 'file') ,
+    fileName : req.file.fieldname ,
+    folder : 'InstaGram'
+   })
+
   
   const post =  await  postModel.create({
         caption : req.body.caption ,

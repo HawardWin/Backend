@@ -1,23 +1,24 @@
-const jwt = require('jsonwebtoken')
+const jwt =  require('jsonwebtoken')
 
-async function identifyUser (req,res,next){
- const requestedCookie = req.cookies.JWT_token;
- 
-      if (!requestedCookie)
-     { return res.status(401).json({error : 'Cookie is not provided , Unauthorized access'}) ;
- }
-    let decoded ;
-    try{
-      decoded = await jwt.verify(requestedCookie , process.env.JWT_SECRET)
- 
-    }
-    catch(error){
-     return res.status(401).json({
-         error : 'Invalid token provided by you '
-     })
-    }
-
-    req.user = decoded 
+async function identifyUser(req,res,next){
+   const requestedToken = req.cookies.JWT_token
+     console.log(requestedToken)
+    if(!requestedToken) return res.status(401).json({
+        error : " token isn't provided , Unathorized Access  "
+    }) ;
+   
+   let decoded  ;
+   try{
+   decoded =  await jwt.verify(requestedToken , process.env.JWT_SECRET)
+     console.log(decoded)
+   } 
+   catch (err) {
+    res.status(401).json({
+        error : 'invalid error , Unathorized access'
+    })
+   }
+   
+   req.user = decoded
     next()
 }
 

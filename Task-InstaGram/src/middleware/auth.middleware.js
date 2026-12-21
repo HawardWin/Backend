@@ -2,7 +2,7 @@ const jwt =  require('jsonwebtoken')
 
 async function identifyUser(req,res,next){
    const requestedToken = req.cookies.JWT_token
-     console.log(requestedToken)
+    //  console.log(requestedToken)
     if(!requestedToken) return res.status(401).json({
         error : " token isn't provided , Unathorized Access  "
     }) ;
@@ -10,7 +10,7 @@ async function identifyUser(req,res,next){
    let decoded  ;
    try{
    decoded =  await jwt.verify(requestedToken , process.env.JWT_SECRET)
-     console.log(decoded)
+    //  console.log(decoded)
    } 
    catch (err) {
     res.status(401).json({

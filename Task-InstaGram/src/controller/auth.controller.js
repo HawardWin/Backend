@@ -31,6 +31,7 @@ const bcrypt = require('bcrypt')
 
   const token = await jwt.sign({
     id : user._id,
+    userName
   }, process.env.JWT_SECRET ,
      {expiresIn: '1hr'}   
 )
@@ -68,8 +69,9 @@ async function logInController (req,res){
   })
   }
 
-  const token = jwt.sign({
-    id:isUserExist._id 
+  const token = await jwt.sign({
+    id:isUserExist._id ,
+    userName : isUserExist.userName
   } , process.env.JWT_SECRET, {expiresIn : '1d'}
 )
   res.cookie('JWT_token' , token)

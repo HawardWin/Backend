@@ -10,7 +10,7 @@ async function identifyUser(req,res,next){
    let decoded  ;
    try{
    decoded =  await jwt.verify(requestedToken , process.env.JWT_SECRET)
-    //  console.log(decoded)
+     console.log(decoded.userName)
    } 
    catch (err) {
     res.status(401).json({

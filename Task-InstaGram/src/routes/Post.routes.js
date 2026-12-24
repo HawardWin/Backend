@@ -10,4 +10,9 @@ postRouter.post('/' , upload.single('Image') , identifyUser , postController.cre
 postRouter.get('/' , identifyUser , postController.getPostController) // user get their own all posts
 postRouter.get('/details/:postid' , identifyUser , postController.getPostDetailsController  ) // user can get only own post detail
 
+/*
+ @Route POST api/post/like/:id 
+ @Description --> like a post 
+*/
+postRouter.post('/like/:postid' , identifyUser , postController.likePostController)
 module.exports = postRouter
